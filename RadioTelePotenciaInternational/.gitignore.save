@@ -1,0 +1,9 @@
+# Xcode
+DerivedData/
+build/
+*.xcworkspace
+*.xcuserdatad
+*.moved-aside
+*.swp
+*.lock
+
