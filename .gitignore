@@ -26,7 +26,8 @@ timeline.xctimeline
 playground.xcworkspace
 
 # App Icon
-*.png
+# NOTE: removed a global '*.png' ignore because it would prevent Xcode asset images
+# from being tracked. Keep individual exported or build artifacts ignored if needed.
 
 # macOS
 *.DS_Store
