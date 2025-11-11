@@ -1,0 +1,55 @@
+# Xcode
+.DS_Store
+.build/
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+*.xcworkspace
+xcshareddata/
+
+# Swift Package Manager
+/.build/
+/Packages/
+
+# CocoaPods
+Pods/
+
+# Carthage
+Carthage/Build/
+
+# SwiftPM
+Package.resolved
+
+# Playgrounds
+timeline.xctimeline
+playground.xcworkspace
+
+# App Icon
+*.png
+
+# macOS
+*.DS_Store
+
+# Logs
+*.log
+
+# Secrets
+.env
+
+# Ignore git config and credentials
+*.keychain
+
+# Xcode specific
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+
+# Others
+.idea/
+.vscode/
+
+# Ignore build artifacts
+**/build/
+**/DerivedData/

@@ -21,7 +21,6 @@ struct ContactView: View {
                     Text("Contact Us")
                         .font(.system(size: 34, weight: .bold))
                         .foregroundColor(.white)
-                        //.modifier(SoftGlowAnimation()) // 👈 descomenta si quieres glow suave
 
                     Text("We are here to listen to you")
                         .foregroundColor(Color.white.opacity(0.7))
@@ -80,22 +79,32 @@ struct ContactView: View {
                         value: "Abrir página",
                         actionURL: URL(string: "https://sites.google.com/view/radiotelepotenciafm/accueil")
                     )
+                }
+                .padding(.horizontal)
+                .padding(.top, 6)
 
-                    // Facebook (vacío - muestra "Próximamente")
+                // --- Nueva Sección: Help Us ---
+                VStack(alignment: .leading, spacing: 14) {
+                    Text("💜 Help Us")
+                        .font(.headline)
+                        .foregroundColor(.white)
+                        .padding(.horizontal, 4)
+
+                    // PayPal
                     ContactRowView(
-                        iconBackground: Color.gray.opacity(0.5),
-                        iconSystem: "f.circle.fill",
-                        title: "Facebook",
-                        value: "we are working on it",
-                        actionURL: nil
+                        iconBackground: Color.blue.opacity(0.9),
+                        iconSystem: "dollarsign.circle.fill",
+                        title: "PayPal",
+                        value: "paypal.me/RadioPotenciaFM",
+                        actionURL: URL(string: "https://paypal.me/RadioPotenciaFM")
                     )
 
-                    // Instagram (vacío)
+                    // Zelle
                     ContactRowView(
-                        iconBackground: Color.gray.opacity(0.5),
-                        iconSystem: "camera.fill",
-                        title: "Instagram",
-                        value: "We are working on it",
+                        iconBackground: Color.purple,
+                        iconSystem: "banknote.fill",
+                        title: "Zelle",
+                        value: "Número: 516-924-5180",
                         actionURL: nil
                     )
                 }
@@ -152,12 +161,12 @@ struct ContactView: View {
                         .cornerRadius(12)
                         .padding(.horizontal)
                         .padding(.bottom, 30)
-                        .shadow(color: Color.purple.opacity(0.6), radius: 10, x: 0, y: 0) // glow inicial
+                        .shadow(color: Color.purple.opacity(0.6), radius: 10, x: 0, y: 0)
                         .overlay(
                             RoundedRectangle(cornerRadius: 12)
                                 .stroke(Color.purple.opacity(0.5), lineWidth: 1)
                         )
-                        .modifier(GlowAnimation()) // 👈 animación aquí
+                        .modifier(GlowAnimation())
                 }
             }
             .padding(.top, 6)
@@ -232,7 +241,7 @@ struct ContactRowView: View {
     }
 }
 
-// Animación glow fuerte (para mensaje final)
+// Animación glow fuerte (mensaje final)
 struct GlowAnimation: ViewModifier {
     @State private var glow = false
     
@@ -242,21 +251,6 @@ struct GlowAnimation: ViewModifier {
             .scaleEffect(glow ? 1.08 : 1.0)
             .animation(
                 Animation.easeInOut(duration: 1.5).repeatForever(autoreverses: true),
-                value: glow
-            )
-            .onAppear { glow = true }
-    }
-}
-
-// Animación glow suave (para títulos, opcional)
-struct SoftGlowAnimation: ViewModifier {
-    @State private var glow = false
-    
-    func body(content: Content) -> some View {
-        content
-            .shadow(color: Color.purple.opacity(glow ? 0.5 : 0.2), radius: glow ? 12 : 3)
-            .animation(
-                Animation.easeInOut(duration: 2).repeatForever(autoreverses: true),
                 value: glow
             )
             .onAppear { glow = true }
